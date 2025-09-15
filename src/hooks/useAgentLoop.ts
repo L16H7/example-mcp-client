@@ -278,8 +278,11 @@ export function useAgentLoop(config: Partial<AgentLoopConfig> = {}): UseAgentLoo
           tools: allTools.length > 0 ? allTools : undefined,
           temperature: finalConfig.temperature,
         };
+        console.log('Agent Loop Inference Request:', request.messages);
+        // console.log('Available Tools:', allTools.map(t => t.function.name));
 
         const response = await generateResponse(request);
+        console.log('Agent Loop Inference Response:', response.message);
 
         if (abortController.signal.aborted) {
           break;

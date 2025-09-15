@@ -535,6 +535,7 @@ export class MCPConnectionManager {
 
     try {
       const result = await this.client.listTools();
+      console.log('Discovered tools:', result.tools);
 
       // Transform MCP tools to our Tool interface with name prefixing
       // Use double underscore instead of dot to comply with OpenRouter API requirements
@@ -605,6 +606,7 @@ export class MCPConnectionManager {
         name: unprefixedName,
         arguments: args,
       });
+      console.log('Tool call result:', result);
 
       return result;
     } catch (error) {
